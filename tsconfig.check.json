@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "react": [
+        "C:/Users/Administrator/Documents/Pluffy/engine/package/node_modules/@types/react"
+      ],
+      "react/jsx-runtime": [
+        "C:/Users/Administrator/Documents/Pluffy/engine/package/node_modules/@types/react/jsx-runtime"
+      ],
+      "react/jsx-dev-runtime": [
+        "C:/Users/Administrator/Documents/Pluffy/engine/package/node_modules/@types/react/jsx-dev-runtime"
+      ]
+    }
+  }
+}

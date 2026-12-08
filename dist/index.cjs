@@ -1,0 +1,22 @@
+Object.defineProperty(exports, Symbol.toStringTag, { value: 'Module' });
+const require_desktop = require("./desktop-CTSbD4AQ.cjs");
+
+exports.acceptsFile = require_desktop.acceptsFile;
+exports.debounce = require_desktop.debounce;
+exports.delegate = require_desktop.delegate;
+exports.haptic = require_desktop.haptic;
+exports.isApplePlatform = require_desktop.isApplePlatform;
+exports.isTouchDevice = require_desktop.isTouchDevice;
+exports.listen = require_desktop.listen;
+exports.onContext = require_desktop.onContext;
+exports.onDoubleTap = require_desktop.onDoubleTap;
+exports.onFileDrop = require_desktop.onFileDrop;
+exports.onHotkey = require_desktop.onHotkey;
+exports.onLongPress = require_desktop.onLongPress;
+exports.onOutsideClick = require_desktop.onOutsideClick;
+exports.onPinch = require_desktop.onPinch;
+exports.onPullToRefresh = require_desktop.onPullToRefresh;
+exports.onSwipe = require_desktop.onSwipe;
+exports.parseHotkey = require_desktop.parseHotkey;
+exports.supportsHaptics = require_desktop.supportsHaptics;
+exports.throttle = require_desktop.throttle;

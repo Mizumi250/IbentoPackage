@@ -1,0 +1,85 @@
+{
+  "package": "@mizumi25/ibento",
+  "version": "0.1.0",
+  "registry": "npm",
+  "verified": "passed",
+  "steps": [
+    {
+      "name": "write",
+      "status": "passed",
+      "detail": "5 source file(s), config, README, LICENSE"
+    },
+    {
+      "name": "type check sources",
+      "status": "passed",
+      "detail": "typescript 5.9.3"
+    },
+    {
+      "name": "build",
+      "status": "passed",
+      "detail": "tsdown 0.23.7"
+    },
+    {
+      "name": "manifest",
+      "status": "passed",
+      "detail": "exports written from 2 built entry point(s)"
+    },
+    {
+      "name": "tests",
+      "status": "passed",
+      "detail": "4 test file(s), with react@^19.0.0, react-dom@^19.0.0, jsdom@^25.0.0"
+    },
+    {
+      "name": "pack",
+      "status": "passed",
+      "detail": "mizumi25-ibento-0.1.0.tgz (24011 bytes, 16 files)"
+    },
+    {
+      "name": "pack contents",
+      "status": "passed",
+      "detail": "16 files, every export target is inside"
+    },
+    {
+      "name": "free files shipped",
+      "status": "passed",
+      "detail": "1 @arkzen:file block(s) are inside the archive"
+    },
+    {
+      "name": "license",
+      "status": "passed",
+      "detail": "MIT, LICENSE file shipped"
+    },
+    {
+      "name": "install archive",
+      "status": "passed",
+      "detail": "installed into a fresh project"
+    },
+    {
+      "name": "import as ES module",
+      "status": "passed",
+      "detail": "2 entry point(s), symbols: listen, delegate, debounce, throttle, haptic, onSwipe, onLongPress, onDoubleTap, onPinch, onPullToRefresh, onContext, onHotkey, onOutsideClick, onFileDrop, useSwipe, useHotkey, useFileDrop"
+    },
+    {
+      "name": "import as CommonJS",
+      "status": "passed",
+      "detail": "2 entry point(s)"
+    },
+    {
+      "name": "type check (ESM consumer)",
+      "status": "passed",
+      "detail": "declarations resolve and type-check"
+    },
+    {
+      "name": "type check (CommonJS consumer)",
+      "status": "passed",
+      "detail": "declarations resolve and type-check"
+    }
+  ],
+  "warnings": [],
+  "archive": "mizumi25-ibento-0.1.0.tgz",
+  "tools": {
+    "tsdown": "0.23.7",
+    "typescript": "5.9.3",
+    "node": "v26.14.0"
+  }
+}

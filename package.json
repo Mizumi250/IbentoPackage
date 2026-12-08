@@ -1,0 +1,79 @@
+{
+  "name": "@mizumi25/ibento",
+  "version": "0.1.0",
+  "description": "Mobile and desktop behaviors for the web: swipe, long press, double tap, pinch, pull to refresh, hotkeys, file drop, haptics, and React hooks",
+  "license": "MIT",
+  "keywords": [
+    "gesture",
+    "swipe",
+    "long-press",
+    "pinch",
+    "pull-to-refresh",
+    "hotkey",
+    "shortcut",
+    "drag-and-drop",
+    "touch",
+    "pointer-events",
+    "react-hooks",
+    "events"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./react": {
+      "import": {
+        "types": "./dist/react.d.mts",
+        "default": "./dist/react.mjs"
+      },
+      "require": {
+        "types": "./dist/react.d.cts",
+        "default": "./dist/react.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "publishConfig": {
+    "access": "public"
+  },
+  "peerDependencies": {
+    "react": ">=17"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "tsdown": "^0.23.7",
+    "typescript": "^5.9.3",
+    "tsx": "^4.23.15",
+    "@types/react": "^19.3.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "jsdom": "^25.0.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "prepublishOnly": "npm run build",
+    "test": "tsx --test src/*.test.ts"
+  }
+}

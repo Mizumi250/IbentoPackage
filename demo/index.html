@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ibento demo</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --accent: #4f46e5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.4 system-ui, sans-serif; padding: 16px; max-width: 760px; margin-inline: auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 16px; opacity: .7; }
+  section { border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin-bottom: 14px; }
+  h2 { font-size: 15px; margin: 0 0 8px; }
+  .pad { height: 110px; border-radius: 12px; border: 2px dashed var(--accent); display: grid; place-items: center; text-align: center; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; transition: transform .2s; }
+  button { font: inherit; padding: 12px 16px; border-radius: 12px; border: 0; background: var(--accent); color: #fff; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  #pinch { touch-action: none; overflow: hidden; height: 150px; }
+  #pinch-box { width: 90px; height: 90px; border-radius: 16px; background: var(--accent); transform-origin: center; }
+  #pull { height: 150px; overflow-y: auto; border: 1px solid var(--line); border-radius: 12px; position: relative; overscroll-behavior: contain; }
+  #pull-bar { height: 4px; width: 0; background: var(--accent); position: sticky; top: 0; }
+  #pull li { padding: 10px 12px; border-bottom: 1px solid var(--line); list-style: none; }
+  #pull ul { margin: 0; padding: 0; }
+  #drop { min-height: 90px; display: grid; place-items: center; border: 2px dashed var(--line); border-radius: 12px; text-align: center; padding: 8px; }
+  #drop.over { border-color: var(--accent); background: #4f46e522; }
+  #menu { position: fixed; display: none; background: Canvas; color: CanvasText; border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 6px 24px #0004; padding: 6px; z-index: 10; }
+  #menu div { padding: 8px 14px; border-radius: 6px; }
+  #palette { display: none; position: fixed; inset: 20% 10% auto; background: Canvas; color: CanvasText; border: 1px solid var(--line); border-radius: 14px; padding: 18px; box-shadow: 0 10px 40px #0005; z-index: 10; text-align: center; }
+  #log { font: 13px/1.5 ui-monospace, monospace; white-space: pre-wrap; max-height: 170px; overflow: auto; margin: 0; }
+  kbd { border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 13px; }
+</style>
+</head>
+<body>
+<h1>ibento イベント</h1>
+<p class="sub">Touch it on a phone, or use a mouse and keyboard on a desktop. Every action is logged at the bottom.</p>
+
+<section><h2>Swipe (any direction)</h2><div class="pad" id="swipe">swipe me</div></section>
+<section><h2>Long press (hold half a second; vibrates where the browser allows)</h2><button id="long">hold me</button> <span id="long-out"></span></section>
+<section><h2>Double tap</h2><div class="pad" id="double">double tap me</div></section>
+<section><h2>Pinch (two fingers, or ctrl + mouse wheel / trackpad pinch)</h2><div class="pad" id="pinch"><div id="pinch-box"></div></div></section>
+<section><h2>Pull to refresh (touch: pull the list down from the top)</h2>
+  <div id="pull"><div id="pull-bar"></div><ul id="pull-list"></ul></div></section>
+<section><h2>Context action (right click, or long press on a phone)</h2><div class="pad" id="ctx">right click / long press</div></section>
+<section><h2>Hotkeys</h2><p><kbd>mod</kbd>+<kbd>k</kbd> palette, <kbd>g</kbd> then <kbd>h</kbd> "go home", <kbd>shift</kbd>+<kbd>/</kbd> help. Type in the box: plain shortcuts pause.</p>
+  <input id="typing" placeholder="type here, press g h"></section>
+<section><h2>File drop (images and .csv)</h2><div id="drop">drop files here</div></section>
+<section><h2>Log</h2><pre id="log"></pre></section>
+
+<div id="menu"><div>Open</div><div>Rename</div><div>Delete</div></div>
+<div id="palette">Command palette (press <kbd>esc</kbd> or click outside)</div>
+
+<script type="module">
+  import * as ibento from '../dist/index.mjs'
+  const { onSwipe, onLongPress, onDoubleTap, onPinch, onPullToRefresh, onContext, onHotkey, onOutsideClick, onFileDrop, haptic, supportsHaptics } = ibento
+  const $ = id => document.getElementById(id)
+  const log = text => { const l = $('log'); l.textContent = `${new Date().toLocaleTimeString()}  ${text}\n${l.textContent}`.split('\n').slice(0, 40).join('\n') }
+  log(`ibento loaded. touch: ${ibento.isTouchDevice()}, vibration: ${supportsHaptics()}`)
+
+  onSwipe($('swipe'), s => {
+    log(`swipe ${s.direction} ${Math.round(s.distance)}px at ${s.velocity.toFixed(2)} px/ms (${s.pointerType})`)
+    const move = { left: '-30px,0', right: '30px,0', up: '0,-20px', down: '0,20px' }[s.direction]
+    $('swipe').style.transform = `translate(${move})`
+    setTimeout(() => { $('swipe').style.transform = '' }, 200)
+  })
+
+  let holds = 0
+  onLongPress($('long'), p => { holds += 1; $('long-out').textContent = `held ${holds}x`; log(`long press at ${Math.round(p.x)},${Math.round(p.y)} (${p.pointerType})`) }, { haptic: true })
+
+  let liked = false
+  onDoubleTap($('double'), t => { liked = !liked; $('double').textContent = liked ? '♥ liked' : 'double tap me'; log(`double tap at ${Math.round(t.x)},${Math.round(t.y)}`) })
+
+  let zoom = 1
+  onPinch($('pinch'), p => {
+    zoom = Math.min(Math.max(zoom * p.delta, 0.5), 3)
+    $('pinch-box').style.transform = `scale(${zoom})`
+    if (p.phase !== 'change') log(`pinch ${p.phase} via ${p.source}, zoom ${zoom.toFixed(2)}`)
+  })
+
+  let rows = 0
+  const addRows = n => { for (let i = 0; i < n; i++) { const li = document.createElement('li'); li.textContent = `item ${++rows}`; $('pull-list').prepend(li) } }
+  addRows(8)
+  onPullToRefresh($('pull'), () => new Promise(resolve => setTimeout(() => { addRows(2); log('refreshed'); resolve() }, 700)), {
+    onProgress: progress => { $('pull-bar').style.width = `${progress * 100}%` },
+  })
+
+  const menu = $('menu')
+  onContext($('ctx'), c => {
+    menu.style.display = 'block'
+    menu.style.left = `${Math.min(c.x, innerWidth - 150)}px`
+    menu.style.top = `${Math.min(c.y, innerHeight - 140)}px`
+    log(`context menu via ${c.source}`)
+  }, { haptic: true })
+  onOutsideClick(menu, () => { menu.style.display = 'none' })
+
+  const palette = $('palette')
+  onHotkey('mod+k', () => { palette.style.display = palette.style.display === 'block' ? 'none' : 'block'; log('hotkey mod+k') })
+  onHotkey('escape', () => { palette.style.display = 'none'; menu.style.display = 'none' }, { preventDefault: false })
+  onHotkey('g h', () => log('hotkey sequence: g then h (go home)'))
+  onHotkey('shift+/', () => log('hotkey: help'))
+  onOutsideClick(palette, () => { palette.style.display = 'none' })
+
+  onFileDrop($('drop'), d => {
+    $('drop').textContent = d.files.length ? d.files.map(f => `${f.name} (${f.size} B)`).join(', ') : 'nothing accepted'
+    log(`dropped ${d.files.length} file(s), rejected ${d.rejected.length}`)
+  }, { accept: ['image/*', '.csv'], onDragChange: active => $('drop').classList.toggle('over', active) })
+</script>
+</body>
+</html>
