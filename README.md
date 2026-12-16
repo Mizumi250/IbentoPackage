@@ -3,7 +3,7 @@
 Mobile and desktop behaviors for the web: swipe, long press, double tap, pinch, pull to refresh, right click or long press, keyboard shortcuts, file drop, haptics. Plain DOM events underneath, no dependencies, with React hooks on top.
 
 ```sh
-npm install @mizumi250/ibento
+npm install @mizumi25/ibento
 ```
 
 ## Quick look
